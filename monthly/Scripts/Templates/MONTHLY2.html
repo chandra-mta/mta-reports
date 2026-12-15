@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<!-- #### CSS STYLE SHEET FILE #### -->
+
+<link rel="stylesheet" type="text/css" href='/mta/REPORTS/Template/mta_monthly.css' /> 
+<!-- <link rel="stylesheet" type="text/css" href='/data/mta4/www/REPORTS/Template/mta_monthly.css' /> -->
+
+<!-- #### JAVASCRIPT ####  -->
+
+<script type="text/javascript">
+
+
+function WindowOpener(imgname) {
+    msgWindow = open("","displayname","toolbar=no,directories=no,menubar=no,location=no,scrollbars=no,status=no,width=720,height=570,resize=no");
+    msgWindow.document.clear();
+    msgWindow.document.write("<html><title>Trend plot:   "+imgname+"</title>");
+    msgWindow.document.write("<body bgcolor='black'>");
+    msgWindow.document.write("<img src='/mta/DAILY/mta_deriv/"+imgname+"' border=0 width=720 height=550><P></body></html>")
+    msgWindow.document.close();
+    msgWindow.focus();
+}
+
+function WindowOpener1(imgname, plttitle) {
+        msgWindow = open("","displayname","toolbar=no,directories=no,menubar=yes,location=no,scrollbars=no,status=no,width=680,height=400,resize=no");
+        msgWindow.document.close();
+        msgWindow.document.open();
+        msgWindow.document.write("<html><title>Monitor plot:   "+imgname+"</title>");
+        msgWindow.document.write("<body bgcolor='white'>");
+        msgWindow.document.write("<CENTER>");
+                msgWindow.document.write("<H3>"+plttitle+"</H3>");
+        msgWindow.document.write("</CENTER>");
+        msgWindow.document.write("<img src='"+imgname+"' border=0 width=640 height=320><P></body></html>")
+        msgWindow.document.close();
+        msgWindow.focus();
+}
+
+function WindowOpener3(imgname) {
+    msgWindow = open("","displayname","toolbar=no,directories=no,menubar=no,location=no,scrollbars=yes,status=no,,width=1000,height=1500,resize=no");
+    msgWindow.document.clear();
+    msgWindow.document.write("<html><title>Trend plot:   "+imgname+"</TITLE>");
+    msgWindow.document.write("<body bgcolor='black'>");
+    msgWindow.document.write("<iframe src='" +imgname+ "' border =0 width=980 height=1480><p></p></body></html>")
+    msgWindow.document.close();
+    msgWindow.focus();
+}
+
+function ViewPlots1(imgnames, plttitles) {
+        pltWindow = open("","mag_i_avgs","scrollbars=yes,menubar=yes,width=680,height=640");
+        pltWindow.document.close();
+        pltWindow.document.open();
+        pltWindow.document.write(" <html><HEAD><title>Monitor plots</title></HEAD> ");
+        pltWindow.document.write("<body bgcolor='black'>");
+        pltWindow.document.write("<CENTER>");
+        for(var ii=0; ii<imgnames.length;ii++) {
+                pltWindow.document.write("<H3>"+plttitles[ii]+"</H3>");
+                pltWindow.document.write("<img src='"+imgnames[ii]+"' border=0 width=640 HEIGHT=320><P>");
+        }
+        pltWindow.document.write("</CENTER>");
+        pltWindow.document.write("</body></html>");
+        pltWindow.document.close();
+        pltWindow.focus();
+}
+
+plttitles  = new Array("14");
+mag_i_avgs = new Array("14");
+for(var ii=0; ii<14; ii++) {
+        mag_i_avgs[ii] = "MAG_I_AVG_"+(ii+1)+".png";
+        plttitles[ii] = "mag_i_avg for FID "+(ii+1);
+}
+
+function WindowOpener2(imgname) {
+    msgWindow = open("","displayname","toolbar=no,directories=no,menubar=no,location=no,scrollbars=no,status=no,width=800,height=800,resize=no");
+    msgWindow.document.clear();
+    msgWindow.document.write("<html><title>larger plot:   "+imgname+"</title>");
+    msgWindow.document.write("<body bgcolor='white'>");
+    msgWindow.document.write("<img src='https://cxc.cfa.harvard.edu/"+imgname+"' border=0 width=720 height=700><P></body></html>")
+    msgWindow.document.close();
+    msgWindow.focus();
+}
+
+/*
+function OtherMonthly(form) {
+ Item  = form.year.selectedIndex;
+ Year  = form.year.options[Item].text;
+ Item  = form.month.selectedIndex;
+ Month = form.month.options[Item].text;
+ Result = Year+Month;
+
+
+var load  = window.open("'https://cxc.cfa.harvard.edu/mta/REPORTS/MONTHLY/'+Year+Month",'','scrollbars=yes,menubar=no,height=600,width=800,resizable=yes,toolbar=no,location=no,status=no');
+}
+*/
+
+</script>
+
+<!-- ### JAVASCRIPT END ### -->
+
+
+    <title>M&TA #Month#  #YEAR# Monthly Report</title>
+
+
+</head>
+
+
+<!-- ##### BODY STARTS HERE #### -->
+
+
+<body>
+
+<!--
+#################################
+####     title MONTH        #####
+#################################
+-->
+<p>
+<hr class='long'>
+<a name="TOP"></a>
+<h1> - M&TA MONTHLY REPORT - </h1>
+
+<h2 class='center'> #Month# #YEAR# </h2>
+
+<h4 style='position:absolute; top:120px; right:20px'> <a href="/mta/sot.html"> Back to SOT page  </a></h4>
+
+<hr class='long'>
+<br />
+<br />
+<br />
+</p>
+
+
+<!--
+#################################
+####     CONTENT TABLE      #####
+#################################
+-->
+<p>
+<div id='navigation'>
+<h3 style='color:blue'><strong> OUTLINE </strong></h3>
+
+<ul>
+<li>
+<a href="#RAD">Configuration</a></li>
+
+<li> <a href="#acis">ACIS</a></li>
+<ul class="short">
+    <li>  <a href="#dose">Dose</a> </li>
+    <li>  <a href="#CTI">CTI </a> </li>
+    <li>  <a href="#FPT">Focal Plane Temperature</a> </li>
+    <li>  <a href="#bad_pix">Bad Pixels</a> </li>
+</ul>
+
+
+<li> <a href="#HRC">HRC - Dose</a></li>
+
+<li> <a href="#HRMA">HRMA - Focus</a> </li>    			    <!-- FEB/AUG REPORT -->
+
+<li> <a href="#Grat">Gratings - Focus</a> </li>
+
+
+<li>  <a href="#PCAD">PCAD</a> </li>
+<ul class='short'>
+    <li><a href="#ACA">ACA Trending</a> </li>
+    <li> <a href="#iru">Gyro bias drift</a> </li>
+    <li> <a href="#CLM">Science Instrument Positional Change Monitoring</a> </li>   	<!-- FEB/AUG REPORT -->
+</ul>
+
+
+<li>  <a href="#RADT">Radiation History</a> </li>
+<li>  <a href="#TRND">Quarterly Trending</a> </li>
+
+<li>  <a href="#TRND">Trending</a> </li>
+<ul class='short'>
+    <li>  <a href="#QTR">Quarterly Trends</a> </li>
+    <li>  <a href="#ENV">Envelope Trends</a> </li>
+</ul>
+
+<li> <a href="#SPCM">Spacecraft Motions</a></li>
+
+<li> <a href="#PLIST">Past Monthly Report</a></li>
+</li>
+</ul>
+</div>
+
+
+<!--
+############################################
+####        RADIATION OVERVIEW           ###
+#### from:  /data/mta/Script/Month/Config/##
+############################################
+-->
+
+<div style='position: absolute; top: 12em; left: 174px; padding-left: 5px;'>
+<p>
+<a name="RAD"></a>
+<h3>
+Configuration/Radiation Overview for #Month# #YEAR#
+</h3>
+
+<img src="#RADUSE#" style='height:550px' /></h3>		                <!-- ### UPDATE/REPLACE ### -->
+
+
+</p>
+
+</div>
+
+
+<div  id='main_area'>
+
+<!--
+#################################
+####     ACIS SECTION       #####
+#################################
+-->
+
+<a name="acis"></a>
+<h3 style='padding-top:40px'>ACIS</h3>
+
+<!--
+#################################
+####       ACIS DOSE        #####
+#################################
+-->
+
+
+<a name="dose"></a>
+<h3>
+<a href='https://cxc.cfa.harvard.edu/mta_days/mta_max_exp/exposure.html'>ACIS DOSE Registered-Photon-Map</a>
+</h3>
+
+<p>
+The steps we took to compute the dose map are;
+
+<ul class='medium'>
+    <li> Level 1 Event files for a specified month are obtained from archive. </li>
+    <li> Image data including I2, I3, S2, S3 CCDs  are  extracted from all event files. </li>
+    <li> All the extracted image data were merged to create a month long exposure map for the month. </li>
+    <li> The exposure map is opened with ds9, and check a distribution of count rates against energy.
+         From this, estimate the upper threshold value. Any events beyond this upper threshold are
+         assumed erroneous events such as bad pixels. </li>
+    <li> Using this upper threshold, the data is filtered, and create a cleaned exposure map for the month. </li>
+    <li> The exposure map from each month from the Sep 1999 is added up to create  a cumulative exposure
+         map for each month. </li>
+    <li> Using fimgstatistic, we compute count rate statistics for each CCDs. </li>
+    <li> For observations with high data drop rates (e.g., Crab nebula, Cas A), we corrected the  </li>
+	     observations by adding events.
+</ul>
+
+</p>
+
+
+<p>
+Please check more detail plots at 
+<a href='https://cxc.cfa.harvard.edu/mta_days/mta_max_exp/exposure.html'>
+Telemetered Photon Dose Trend</a> page.
+</p>
+
+
+<!-- #### MONTH LONG EXPOSURE IMAGES #### -->
+
+<li> 
+<a href="/mta_days/mta_max_exp/Month/ACIS_#LMONYR#.fits.gz">
+<strong>#Month# registered-photon-map</strong> in fits</a>
+</li>
+<br />
+
+<div style='float:left; width:15%; margin-top:50px; padding-bottom:90px; text-align:center'>
+<h4>#Month# Dose Map</h4>	
+<a href="javascript:WindowOpener2('/mta_days/mta_max_exp/Images/ACIS_#LMONYR#.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_max_exp/Images/ACIS_#LMONYR#.png'  width='70' height='70' />
+<br />
+TOTAL
+</a>
+<br />
+<a href="javascript:WindowOpener2('/mta_days/mta_max_exp/Images/ACIS_#LMONYR#_i3.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_max_exp/Images/ACIS_#LMONYR#_i3.png'  width='70' height='70' />
+<br />
+CCD I3
+</a>
+<br />
+<a href="javascript:WindowOpener2('/mta_days/mta_max_exp/Images/ACIS_#LMONYR#_s3.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_max_exp/Images/ACIS_#LMONYR#_s3.png'  width='70' height='70' />
+<br />
+CCD S3
+</a>
+</div>
+<br />
+
+<!-- #### MONTH LONG EXPOSURE STAT #### -->
+
+<div>
+<pre style='padding-left: 5px;padding-bottom:10px'>
+Statistics:
+# IMAGE     NPIX     MEAN        RMS        MIN     MAX
+#ACISMON#
+</pre>
+</div>
+
+
+<li>  
+<a href="/mta_days/mta_max_exp/Cumulative/ACIS_07_1999_#LMONYR#.fits.gz">
+<strong>Jul 1999 - #SMON# #YEAR# registered-photon-map</strong> in fits</a>
+</li>
+
+<!-- #### TOTAL EXPOSURE MAP  #### -->
+
+
+<div style='float:left; width:15%; margin-top:50px; padding-bottom:80px; text-align:center'>
+<h4>Cumulative Dose Map</h4>
+
+<a href="javascript:WindowOpener2('/mta_days/mta_max_exp/Images/ACIS_07_1999_#LMONYR#.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_max_exp/Images/ACIS_07_1999_#LMONYR#.png'  width='70' height='70' />
+<br />
+TOTAL
+</a>
+<br />
+<a href="javascript:WindowOpener2('/mta_days/mta_max_exp/Images/ACIS_07_1999_#LMONYR#_i3.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_max_exp/Images/ACIS_07_1999_#LMONYR#_i3.png'  width='70' height='70' />
+<br />
+CCD I3
+</a>
+<br />
+<a href="javascript:WindowOpener2('/mta_days/mta_max_exp/Images/ACIS_07_1999_#LMONYR#_s3.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_max_exp/Images/ACIS_07_1999_#LMONYR#_s3.png'  width='70' height='70' />
+<br />
+CCD S3
+</a>
+</div>
+
+
+<!-- #### TOTAL EXPOSURE STAT  #### -->
+
+<div>
+<pre  style='padding-left: 30px'>
+
+Statistics:
+ IMAGE     NPIX      MEAN        RMS           MIN      MAX
+#ACISCMON#
+</pre>
+</div>
+
+
+<div style='padding-top:12px'>
+</div>
+<!-- ##### UPDATE EXP MAPS ##### -->
+
+<li>Integrated Exposure Maps of Last 12 Months</li>
+
+<table boder='0' cellpadding ='5' cellspacing='10' style='padding-left:80px'>
+<tr>
+<td style='text-align: center'>
+<a href ="javascript:WindowOpener2('/mta_days/mta_max_exp/Images/ACIS_07_1999_#MYSET4#.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_max_exp/Images/ACIS_07_1999_#MYSET4#.png'  width='70' height='70' />
+</a>
+</td>
+<td style='text-align: center'>
+<a href ="javascript:WindowOpener2('/mta_days/mta_max_exp/Images/ACIS_07_1999_#MYSET3#.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_max_exp/Images/ACIS_07_1999_#MYSET3#.png'  width='70' height='70' />
+</a>
+</td>
+<td style='text-align: center'>
+<a href ="javascript:WindowOpener2('/mta_days/mta_max_exp/Images/ACIS_07_1999_#MYSET2#.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_max_exp/Images/ACIS_07_1999_#MYSET2#.png'  width='70' height='70' />
+</a>
+</td>
+<td style='text-align: center'>
+<a href ="javascript:WindowOpener2('/mta_days/mta_max_exp/Images/ACIS_07_1999_#MYSET1#.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_max_exp/Images/ACIS_07_1999_#MYSET1#.png'  width='70' height='70' />
+</a>
+</td>
+</tr>
+<tr>
+<th>#MSET4# #YSET4#</th>
+<th>#MSET3# #YSET3#</th>
+<th>#MSET2# #YSET2#</th>
+<th>#MSET1# #YSET1#</th>
+</tr>
+</table>
+
+
+<hr class='short'>
+
+
+<!--
+#################################################
+####                ACIS CTI                #####
+#### /home/swolk/ACORN/src1-3/OBT/Month/CTI #####
+#################################################
+-->
+
+<a name="CTI"> </a>
+<h3>
+<a href="/mta_days/mta_cti/cti_page.html">The Mean Detrended CTI </a>
+</h3>
+
+<p>
+We report CTIs with a refined data definition. CTIs were computed for the temperature 
+dependency corrected data.
+Please see 
+<a href='https://cxc.cfa.harvard.edu/mta_days/mta_cti/cti_page.html'>CTI page </a>
+for detailed explanation. 
+CTI's are computed for Mn K alpha, and defined as slope/intercept x10^4 of row # vs ADU.
+Data file:
+<a href="./Data/month_cti_data.html">here</a>
+</p>
+
+
+<h4>Imaging CCDs</h4>
+<p class='center'>
+<img src="./cti_avg_acis_i.png"  style='width:80%' />
+</p>
+<h4 style='padding-top:10px; padding-bottom:10px'>Spectral CCDs</h4>
+<p class='center'>
+<img src="./cti_avg_acis_s.png" style='width:80%' />
+</p>
+<h4 style='padding-top:10px; padding-bottom:10px'>Backside CCDs</h4>
+<p class='center'>
+<img src="./cti_avg_acis_bi.png" style='width:80%' />
+</p>
+
+<hr class='short'>
+
+<!--
+###################################################
+####        FOCAL PLANE TEMPERATURE           #####
+#### /home/swolk/ACORN/src1-3/OBT/Month/FOCAL #####
+###################################################
+-->
+
+<a name="FPT"></a>
+<h3>
+<a href="/mta_days/mta_fp/main_fp_temp.html"> Focal Plane Temperature </a>
+</h3>
+
+<h4>#SMON# #YEAR# Focal Temperature</h4>
+
+<p>
+<div>
+
+
+<table cellspacing='2' cellpadding='2'>     
+
+<tr><th colspan=2>The Mean (max) FPT:</th></tr>
+<tr>
+<td>   #FT# </td><td>+/- #FERR# C     </td></tr>
+</tr>
+<tr><th colspan=2>Mean Width:        </th></tr>
+<tr>
+<td>      #FW# </td><td>+/- #WERR# days  </td></tr>
+
+</table>
+</div>
+
+</p>
+
+<h4 style='padding-top:20px'>Averaged Focal Plane Temperature</h4>
+
+<p>
+We are using 10 period moving averages to show 
+trends of peak temperatures and peak widths.
+Note, the gaps in the width plot are due to missing/corrupted data.
+</p>
+
+
+<p class='center'>
+<img src="./focal_temp_plot.png" height='500' width='700' />
+</p>
+
+
+<h4 style='padding-top:20px'>Focal Plane Temperature, Sun Angle and Altitude</h4>
+
+
+<p class='center'>
+<img src="./acis_focal_temp.png" style='width:90%' />
+</p>
+
+<hr class='short'>
+
+<!--
+#############################################
+#####      ACIS BAD PIXELS               ####
+##### /data/mta_www/mta_bad_pixel/Plots  ####
+#############################################
+-->
+
+<p style='padding-top:20px'>
+<a name="bad_pix"></a>
+<h3><a href="/mta_days/mta_bad_pixel/mta_bad_pixel_list.html">Bad Pixels</a> </h3>
+
+<p>
+The plots below were generated with a new warm pixel finding script. Please see 
+<a href="/mta_days/mta_bad_pixel/mta_bad_pixel_list.html"> Acis Bad Pixel Page</a>
+for details.
+</p>
+
+<p>
+<h4>Front Side CCDs</h4>
+</p>
+<p class='center'>
+<img src="hist_ccd_plot_front_side.png" height='600' width='700' />
+</p>
+
+<p style='padding-top:20px'>
+<h4>Back Side CCD (CCD5)</h4>
+</p>
+<p class='center'>
+<img src="hist_plot_ccd5.png" height='600' width='700' />
+
+</p>
+
+<hr class='short'>
+
+<!-- 
+##################################################
+####     ACIS SIB                            #####
+####  /data/mta/Script/Month/SIB             #####
+##################################################
+-->
+
+<h3 style='padding-top:20px'>
+<a href="/mta_days/mta_sib/sib_main.html">Science Instrument Background Rates</a>
+</h3>
+
+<a name="sib">
+<p>
+<div style='float:right; padding-left:20px;'>
+<table border ='1' cellspacing ='1' cellpadding ='3'  >
+<tr><th>Name   </th><th>Low (keV)</th><th>High(KeV)</th><th>Description             </th></tr>
+<tr><th>SSoft  </th><td> 0.00    </td><td>  0.50    </td><td>Super soft photons     </td></tr>
+<tr><th>Soft   </th><td> 0.50    </td><td>  1.00    </td><td>Soft photons           </td></tr>
+<tr><th>Med    </th><td> 1.00    </td><td>  3.00    </td><td>Moderate energy photons</td></tr>
+<tr><th>Hard   </th><td> 3.00    </td><td>  5.00    </td><td>Hard Photons           </td></tr>
+<tr><th>Harder </th><td> 5.00    </td><td> 10.00    </td><td>Very Hard photons      </td></tr>
+<tr><th>Hardest</th><td>10.00    </td><td> &#160    </td><td>Beyond 10 keV          </td></tr>
+</table>
+</div>
+
+This page shows scientific instrument background data based on Acis 
+observations.  A source region file is generated using get_srcregions 
+and then the input event file is filtered using the regions in that file 
+to remove the sources.<br />
+<div style='padding-top:60px'>
+</div>
+</p>
+
+<p style='padding-top:80px; text-align: center;'>
+<img src="SIB_Data_#YEARMON#_total.png" width=95% /><br />
+</p>
+<p style='padding-top:20px; text-align: center;'>
+<img src="SIB_Data_#YEARMON#_bands.png" width=95% />	
+</p>
+
+
+
+<!-- 
+############################
+####     ACIS EXTRA    #####
+############################
+-->
+<!-- No ACIS Extra this month -->
+
+<!-- 
+#########################################################
+####                   HRC                          #####
+#########################################################
+-->
+
+
+<a name="HRC"></a>
+<h3>HRC</h3>
+
+<!-- 
+#########################################################
+####                 HRC DOSE                       #####
+#########################################################
+-->
+
+<h3>
+<a href='https://cxc.cfa.harvard.edu/mta_days/mta_max_exp/exposure.html'>
+DOSE of Central 4K Pore-Pairs
+</a>
+</h3>
+
+<p>
+Please refer to <a href="/mta_days/mta_max_exp/exposure.html">Maximum Dose Trends</a> for more details.
+</p>
+
+
+<p>
+<!-- #######################   -->
+<!-- hrc I monthly dose -->
+
+#HRCIDOSE#
+
+<!-- #######################   -->
+<!-- hrc I cummulative dose -->
+
+#CHRCIDOSE#
+
+<!-- #######################   -->
+<!-- hrc S monthly dose -->
+
+#HRCSDOSE#
+
+<!-- #######################   -->
+<!-- hrc S cummulative dose -->
+
+#CHRCSDOSE#
+
+<!-- #######################   -->
+<table style='float: right; width:28%'>
+<tr><td>
+<img src="hrc_max_exp.gif"  width='350' height='350' />
+                                                                                        
+</td></tr>
+<tr><td>
+<div style='font-size:95%'>
+<strong><em>Max dose trend plots</em></strong> corrected for events that "pile-up"
+in the center of the taps due to bad position information.
+</div>
+</td></tr>
+</table>
+
+<!--
+###################################################
+####      HRC I INTEGREATED EXPOSURE MAPS      ####
+###################################################
+-->
+
+<p style='width:68%'>
+<li style='padding-top:40px'>HRC I: Integrated Exposure Maps of Last 12 Months</li>
+
+<table boder=0 cellpadding = '5' cellspacing='10'>
+<tr>
+<td>
+<a href ="javascript:WindowOpener2('/mta_days/mta_max_exp/Images/HRCI_08_1999_#MYSET4#.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_max_exp/Images/HRCI_08_1999_#MYSET4#.png'  width='70' height='70' />
+</a>
+</td>
+<td>
+<a href ="javascript:WindowOpener2('/mta_days/mta_max_exp/Images/HRCI_08_1999_#MYSET3#.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_max_exp/Images/HRCI_08_1999_#MYSET3#.png'  width='70' height='70' />
+</a>
+</td>
+<td>
+<a href ="javascript:WindowOpener2('/mta_days/mta_max_exp/Images/HRCI_08_1999_#MYSET2#.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_max_exp/Images/HRCI_08_1999_#MYSET2#.png'  width='70' height='70' />
+</a>
+</td>
+<td>
+<a href ="javascript:WindowOpener2('/mta_days/mta_max_exp/Images/HRCI_08_1999_#MYSET1#.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_max_exp/Images/HRCI_08_1999_#MYSET1#.png'  width='70' height='70' />
+</a>
+</td>
+</tr>
+<tr>
+<th>#MSET4# #YSET4#</th>
+<th>#MSET3# #YSET3#</th>
+<th>#MSET2# #YSET2#</th>
+<th>#MSET1# #YSET1#</th>
+</tr>
+</table>
+
+<!--
+###################################################
+####      HRC S INTEGREATED EXPOSURE MAPS    ######
+###################################################
+-->
+
+<li style='padding-top:60px'>HRC S: Integrated Exposure Maps of Last 12 Months</li>
+
+<table boder=0 cellpadding = '5' cellspacing='10' >
+<tr>
+<td>
+<a href ="javascript:WindowOpener2('/mta_days/mta_max_exp/Images/HRCS_08_1999_#MYSET4#.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_max_exp/Images/HRCS_08_1999_#MYSET4#.png'  width='70' height='70' />
+</a>
+</td>
+<td>
+<a href ="javascript:WindowOpener2('/mta_days/mta_max_exp/Images/HRCS_08_1999_#MYSET3#.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_max_exp/Images/HRCS_08_1999_#MYSET3#.png'  width='70' height='70' />
+</a>
+</td>
+<td>
+<a href ="javascript:WindowOpener2('/mta_days/mta_max_exp/Images/HRCS_08_1999_#MYSET2#.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_max_exp/Images/HRCS_08_1999_#MYSET2#.png'  width='70' height='70' />
+</a>
+</td>
+<td>
+<a href ="javascript:WindowOpener2('/mta_days/mta_max_exp/Images/HRCS_08_1999_#MYSET1#.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_max_exp/Images/HRCS_08_1999_#MYSET1#.png'  width='70' height='70' />
+</a>
+</td>
+</tr>
+<tr>
+<th>#MSET4# #YSET4#</th>
+<th>#MSET3# #YSET3#</th>
+<th>#MSET2# #YSET2#</th>
+<th>#MSET1# #YSET1#</th>
+</tr>
+</table>
+
+</p>
+
+<div sytle='padding-top:40px'>
+</div>
+
+<p class='center'>
+<a href="#TOP">TOP</a>
+</p>
+<hr class='long'>
+
+<!--
+########################################################
+#####        HRMA:FOCUS ON FEB/AUG REPORTS       #######
+#####   files needed:                            #######
+#####    tot_all_xy.gif                          #######
+#####    ACIS-I_d_tyear10_psf.gif                #######
+#####    tot_all_d_rnd.gif                       #######
+####     tot_all_t_rnd.gif                       #######
+#####    tot_all_d_ravg.gif                      #######
+#####    tot_all_t_ravg.gif                      #######
+#####    tot_all_d_snr.gif                       #######
+#####    tot_all_t_snr.gif                       #######
+#####    tot_all_rot.gif                         #######
+#####    tot_all_t_rot.gif                       #######
+#####   from:/data/mta4/www/DAILY/mta_src/       #######
+#
+# cp /data/mta4/www/DAILY/mta_src/ACIS-I_d_tyear10_psf.gif .
+# cp /data/mta4/www/DAILY/mta_src/tot_all_xy.gif .
+# cp /data/mta4/www/DAILY/mta_src/tot_all_d_rnd.gif .
+# cp /data/mta4/www/DAILY/mta_src/tot_all_t_rnd.gif .
+# cp /data/mta4/www/DAILY/mta_src/tot_all_d_ravg.gif .
+# cp /data/mta4/www/DAILY/mta_src/tot_all_t_ravg.gif .
+# cp /data/mta4/www/DAILY/mta_src/tot_all_d_snr.gif .
+# cp /data/mta4/www/DAILY/mta_src/tot_all_t_snr.gif .
+# cp /data/mta4/www/DAILY/mta_src/tot_all_rot.gif .
+# cp /data/mta4/www/DAILY/mta_src/tot_all_t_rot.gif .
+# 
+########################################################
+-->
+
+<a name="HRMA"></a>
+<h3>
+<a href='https://cxc.cfa.harvard.edu/mta_days/mta_src/'>HRMA Focus</a>
+</h3>
+
+<p>
+Plots below show various characteristics of detected imaging sources. Standard level 2 data products 
+(*src2.fits) are used. Only observations with focus (sim_x) within 0.01 mm of nominal value for given 
+SI configuration are used. Sources are also filtered for strength (SNR > 15).
+</p>
+
+<table>
+<tr>
+    <th>&#160;</th><th width=13%>XY</th><th width=13%>PSF</th><th width=13%>Roundness</th><th width=13%>EE Radius</th><th width=13%>SNR</th><th width=13%>Rotation</th><th width=13%>Rotation2</th>
+</tr>
+<tr>
+<th>ACIS I</th>
+    <td><img src='./HRMA_Plots/Positions/Acis_i/acis_i_sky_position.png' style='width:95%;'></td>
+    <td><img src='./HRMA_Plots/Psf/Acis_i/acis_i_dist_psf.png' style='width:95%;'></td>
+    <td><img src='./HRMA_Plots/Roundness/Acis_i/acis_i_dist_roundness.png' style='width:95%;'></td>
+    <td><img src='./HRMA_Plots/Radius/Acis_i/acis_i_dist_radius.png' style='width:95%;'></td>
+    <td><img src='./HRMA_Plots/Snr/Acis_i/acis_i_dist_snr.png' style='width:95%;'></td>
+    <td><img src='./HRMA_Plots/Rotation/Acis_i/acis_i_angd_rotang.png' style='width:95%;'></td>
+    <td><img src='./HRMA_Plots/Rotation/Acis_i/acis_i_dist_rotation.png' style='width:95%;'></td>
+    <tr>
+<th>ACIS S</th>
+    <td><img src='./HRMA_Plots/Positions/Acis_s/acis_s_sky_position.png' style='width:95%;'></td>
+    <td><img src='./HRMA_Plots/Psf/Acis_s/acis_s_dist_psf.png' style='width:95%;'></td>
+    <td><img src='./HRMA_Plots/Roundness/Acis_s/acis_s_dist_roundness.png' style='width:95%;'></td>
+    <td><img src='./HRMA_Plots/Radius/Acis_s/acis_s_dist_radius.png' style='width:95%;'></td>
+    <td><img src='./HRMA_Plots/Snr/Acis_s/acis_s_dist_snr.png' style='width:95%;'></td>
+    <td><img src='./HRMA_Plots/Rotation/Acis_s/acis_s_angd_rotang.png' style='width:95%;'></td>
+    <td><img src='./HRMA_Plots/Rotation/Acis_s/acis_s_dist_rotation.png' style='width:95%;'></td>
+</tr>
+<tr>
+<th>HRC I</th>
+    <td><img src='./HRMA_Plots/Positions/Hrc_i/hrc_i_sky_position.png' style='width:95%;'></td>
+    <td><img src='./HRMA_Plots/Psf/Hrc_i/hrc_i_dist_psf.png' style='width:95%;'></td>
+    <td><img src='./HRMA_Plots/Roundness/Hrc_i/hrc_i_dist_roundness.png' style='width:95%;'></td>
+    <td><img src='./HRMA_Plots/Radius/Hrc_i/hrc_i_dist_radius.png' style='width:95%;'></td>
+    <td><img src='./HRMA_Plots/Snr/Hrc_i/hrc_i_dist_snr.png' style='width:95%;'></td>
+    <td><img src='./HRMA_Plots/Rotation/Hrc_i/hrc_i_angd_rotang.png' style='width:95%;'></td>
+    <td><img src='./HRMA_Plots/Rotation/Hrc_i/hrc_i_dist_rotation.png' style='width:95%;'></td>
+</tr>
+<tr>
+<th>HRC S</th>
+    <td><img src='./HRMA_Plots/Positions/Hrc_s/hrc_s_sky_position.png' style='width:95%;'></td>
+    <td><img src='./HRMA_Plots/Psf/Hrc_s/hrc_s_dist_psf.png' style='width:95%;'></td>
+    <td><img src='./HRMA_Plots/Roundness/Hrc_s/hrc_s_dist_roundness.png' style='width:95%;'></td>
+    <td><img src='./HRMA_Plots/Radius/Hrc_s/hrc_s_dist_radius.png' style='width:95%;'></td>
+    <td><img src='./HRMA_Plots/Snr/Hrc_s/hrc_s_dist_snr.png' style='width:95%;'></td>
+    <td><img src='./HRMA_Plots/Rotation/Hrc_s/hrc_s_angd_rotang.png' style='width:95%;'></td>
+    <td><img src='./HRMA_Plots/Rotation/Hrc_s/hrc_s_dist_rotation.png' style='width:95%;'></td>
+</tr>
+</table>
+
+
+
+
+
+
+
+</ul>
+
+<hr class='short'>
+<p class='center'>
+<a href="#TOP">TOP</a>
+</p>
+<hr class='long'>
+
+<!-- ### HRMA FOCUS END ### -->
+
+<!-- ### SPECIAL HRMA FOCUS CASE. IF THE ABOVE IS AVAILABLE DON'T USE THE FOLLOWING ### -->
+<!-- 
+<h3><a href='/mta_days/mta_grat/Focus'>HRMA Focus</a></h3>
+
+<h3>ACIS HETG</h3>
+<img src='./foc_acis_hetg_streak.gif'>
+<br />
+<h3>ACIS LETG</h3>
+<img src='./foc_acis_letg.gif'>
+<br />
+-->
+<!-- END OF SPECIAL HRMA FOCUS CASE -->
+
+<!--
+###############################
+#####      GRATING      #######
+###############################
+-->
+
+<a name="Grat"></a>
+<h3>Gratings</h3>
+
+
+<!--
+########################################
+#####      GRATING:FOCUS           #####
+##### /data/mta_www/mta_grat/Focus #####
+########################################
+-->
+
+
+<a name="foc"></a>
+<h3><a href='https://cxc.cfa.harvard.edu/mta_days/mta_grat/grating_main.html'>Grating Trends/Focus</a></h3>
+</a>
+
+<p>
+We plot the width of the zero order streak of ACIS/HETG observations and 
+the width of the zero order image for HRC/LETG observations of point sources.
+No significant defocusing trend is seen at this time.  See 
+<a href="https://cxc.cfa.harvard.edu/mta_days/mta_grat/grating_main.html">Gratings Trends</a>
+pages. 
+</p>
+
+<p class='center'>
+
+<img src="./acis_hetg_streak_lrf_focus.png" style="width:45%;">
+<img src="./acis_hetg_ax_lrf_focus.png"style="width:45%;" >
+<br />
+
+</p>
+
+<!--<hr class='short'>-->
+
+<p class='center'>
+<a href="#TOP">TOP</a>
+</p>
+
+
+<hr class='long'>
+<!--
+###########################################
+####           PCAD                    ####
+###########################################
+-->
+
+<a name="PCAD"></a> 
+<h3>PCAD</h3> 
+
+<a name="ACA"></a>
+<h3>
+<a href="/mta/DAILY/mta_pcad/ACA/index.html">ACA Trending
+</h3>
+<style>
+span.rotate{
+writing-mode: vertical-lr;
+text-orientation: upright;
+padding-right:20px;
+}
+</style>
+<p>
+<a href="https://cxc.cfa.harvard.edu/mta_days/mta_aiming/ACA/#UMONYR#/acatrd.html"> ACA Trending - May  2020 </A>
+</p>
+<table border=1 cellpadding=2>
+<tr>
+<th rowspan=2 ><span class='rotate'>ACIS</span></th>
+<td>
+<a href ="javascript:WindowOpener2('/mta_days/mta_aiming/ACA/#UMONYR#/Plots/MAG_I_AVG_1.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_aiming/ACA/#UMONYR#/Plots/MAG_I_AVG_1.png' style='width:90%' />
+</td><td>
+<a href ="javascript:WindowOpener2('/mta_days/mta_aiming/ACA/#UMONYR#/Plots/MAG_I_AVG_2.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_aiming/ACA/#UMONYR#/Plots/MAG_I_AVG_2.png' style='width:90%' />
+</td><td>
+<a href ="javascript:WindowOpener2('/mta_days/mta_aiming/ACA/#UMONYR#/Plots/MAG_I_AVG_3.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_aiming/ACA/#UMONYR#/Plots/MAG_I_AVG_3.png' style='width:90%' />
+</td>
+<td>&#160;</td>
+</tr><tr>
+<td>
+<a href ="javascript:WindowOpener2('/mta_days/mta_aiming/ACA/#UMONYR#/Plots/MAG_I_AVG_4.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_aiming/ACA/#UMONYR#/Plots/MAG_I_AVG_4.png' style='width:90%' />
+</td><td>
+<a href ="javascript:WindowOpener2('/mta_days/mta_aiming/ACA/#UMONYR#/Plots/MAG_I_AVG_5.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_aiming/ACA/#UMONYR#/Plots/MAG_I_AVG_5.png' style='width:90%' />
+</td><td>
+<a href ="javascript:WindowOpener2('/mta_days/mta_aiming/ACA/#UMONYR#/Plots/MAG_I_AVG_6.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_aiming/ACA/#UMONYR#/Plots/MAG_I_AVG_6.png' style='width:90%' />
+<td>&#160;</td>
+</tr>
+<tr>
+<th><span class='rotate'>HRCI</span></th>
+<td>
+<a href ="javascript:WindowOpener2('/mta_days/mta_aiming/ACA/#UMONYR#/Plots/MAG_I_AVG_7.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_aiming/ACA/#UMONYR#/Plots/MAG_I_AVG_7.png' style='width:90%' />
+</td><td>
+<a href ="javascript:WindowOpener2('/mta_days/mta_aiming/ACA/#UMONYR#/Plots/MAG_I_AVG_8.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_aiming/ACA/#UMONYR#/Plots/MAG_I_AVG_8.png' style='width:90%' />
+</td><td>
+<a href ="javascript:WindowOpener2('/mta_days/mta_aiming/ACA/#UMONYR#/Plots/MAG_I_AVG_9.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_aiming/ACA/#UMONYR#/Plots/MAG_I_AVG_9.png' style='width:90%' />
+</td><td>
+<a href ="javascript:WindowOpener2('/mta_days/mta_aiming/ACA/#UMONYR#/Plots/MAG_I_AVG_10.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_aiming/ACA/#UMONYR#/Plots/MAG_I_AVG_10.png' style='width:90%' />
+</td>
+</tr>
+<tr>
+<th><span class='rotate'>HRCI</span></th>
+<td>
+<a href ="javascript:WindowOpener2('/mta_days/mta_aiming/ACA/#UMONYR#/Plots/MAG_I_AVG_11.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_aiming/ACA/#UMONYR#/Plots/MAG_I_AVG_11.png' style='width:90%' />
+</td><td>
+<a href ="javascript:WindowOpener2('/mta_days/mta_aiming/ACA/#UMONYR#/Plots/MAG_I_AVG_12.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_aiming/ACA/#UMONYR#/Plots/MAG_I_AVG_12.png' style='width:90%' />
+</td><td>
+<a href ="javascript:WindowOpener2('/mta_days/mta_aiming/ACA/#UMONYR#/Plots/MAG_I_AVG_13.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_aiming/ACA/#UMONYR#/Plots/MAG_I_AVG_13.png' style='width:90%' />
+</td><td>
+<a href ="javascript:WindowOpener2('/mta_days/mta_aiming/ACA/#UMONYR#/Plots/MAG_I_AVG_14.png')">
+<img src='https://cxc.cfa.harvard.edu/mta_days/mta_aiming/ACA/#UMONYR#/Plots/MAG_I_AVG_14.png' style='width:90%' />
+</td>
+</tr>
+</table>
+
+
+<!--
+##################################################
+#####           IRU GYRO BIAS DRIFT          #####
+##### /data/mta4/www/DAILY/mta_pcad/IRU/Plots ####
+##################################################
+-->
+
+<a name="iru"></a>
+<h3>
+<a href="/mta/DAILY/mta_pcad/IRU/bias.html"> Gyro Bias Drift </A>
+</h3>
+
+<p class='center'>
+<img src="#SMONYR#_bias.png" style='width:70%;text-align:center;' />
+<p>
+
+<hr class='short'>
+
+<!--
+##########################################################################################
+#####     SCIENCE INSTRUMENT POSITIONAL CHANGE: REPORTED ON FEB/AUG MONTHLY REPORT    ####
+#####     PUBLISHED ON MAR/SEP                   				      ####
+#####       files needed:                                                             ####
+#####        acis_point_err.gif, hrc_i_point_err.gif, hrc_s_point_err.gif             ####
+#####       from: /data/mta_www/mta_aiming/Fig_save                                   ####
+##########################################################################################
+
+<!--
+<a name="CLM"></a>
+<h3 style='padding-top:20px'>
+<a href='https://cxc.cfa.harvard.edu/mta_days/mta_aiming/aiming_page.html'>ACIS-S and HRC Celestial Location Monitoring</a>
+</h3>
+<h3> Science Instrument Positional Change Monitoring </h3>
+
+<p>
+The following plots are the difference between coordinates obtained from Chandra observations and those
+ obtained from existing catalogs vs time in day of mission.
+
+<p>
+The following steps are taken to generate these plots.
+</p>
+
+<ul class='medium'>
+<li> all observations with grating are selected</li>
+<li> even if the observation is not grating one, if it is a known point source, it is added to the list.</li>
+<li> observed ra, jan, target ra, jan, nominal ra, jan and a ratio of a target elliptical to psf 
+    (psfratio are extracted from src fits files.</li>
+<li> the observations with psfratio smaller than 4 are selected</li>
+<li> the differences between observed coordinates and targeted coordinates (if not available nominal coordinates) are computed</li>
+<li> if the differences are larger than 6 arcsec, the points are dropped</li>
+</ul>
+
+<p class='center'>
+<img src="acis_point_err.gif" width = '600' height='600' />			
+</p>
+
+<p>
+The large dispersion around DOM ~ 2400 (Jan 2005) are all due to  none grating Capella observations.
+Many observations are off-axis observations (e.g., 
+<a href='https://cxc.cfa.harvard.edu/mta_days/mp_reports/events/hrc/6558/hrci_L1_sky_evtmap.png' target='blank'>obsid 6558</a>).
+</p>
+
+<p class='center'>
+<img src="hrc_i_point_err.gif"  width = '600' height='600' /> 			
+</p>
+<p class='center'>
+<img src="hrc_s_point_err.gif"  width = '600' height='600' />			
+<p>
+
+<hr class='short'>
+
+<!-- ### SCIENCE INST POSITIONAL CAHANGE END ### -->
+
+
+<p class='center'>
+<a href="#TOP">TOP</a>
+</p>
+<hr class='long'>
+
+<!--
+##############################################
+#####       RADIATION HISTORY             ####
+##### from: /data/mta4/www/DAILY/mta_rad/ ####
+##############################################
+-->
+
+<a name="RADT"></a>
+<h3>
+<!--<a href='/mta/DAILY/mta_rad/rad_time.html'>Radiation History</a>-->
+<a href='https://cxc.cfa.harvard.edu/mta/RADIATION/ACIS_Rad/index.html'>Radiation History</a>
+
+</h3>
+
+<!--
+<h4>Radiation Zone Timing</h4>
+<p>
+Plotted below are radiation zone timing plots based on the following definitions of radiation zone:
+<ul>
+<li>RADZONE - Ephin levels (in any of the E1300,P4GM,P41GM channels) are more than 1/3 of RADMON safing thresholds.</li>
+<li>RADMON - Radmon is disabled for radiation zone (as commanded based on OFLS model, for comparison with actual radiation levels).</li>
+<li>PERIGEE - Time of closest earth approach (for comparison)</li>
+</ul>
+</p>
+
+<p class='center'>
+<img src="mon_per_diff_last_one_year.gif" />
+</p>
+
+
+<ul>
+<li><a href="/mta/DAILY/mta_rad/rad_time_#SMONYR#.html">#SMON# #YEAR# Timing Plots</a></li>
+<li><a href="/mta/DAILY/mta_rad/rad_time.html">Entire Mission Timing Plots</a></li>
+</ul>
+-->
+
+<h4>Radiation Count Rates of #SMON# #YEAR#</h4>
+
+<p class='center'>
+<img src="rad_cnts_#SMONYR#.png" style='width:95%' />
+</p>
+
+<hr class='short'>
+
+<h4>Sun Spot History (See:<a href='https://www.swpc.noaa.gov/products/solar-cycle-progression'>NOAA Page</a>)</h4>
+<img src="ises-solar-cycle-sunspot.png" style='width:80%' />
+</p>                                            <!-- ### (https://www.swpc.noaa.gov/products/solar-cycle-progression) ### -->
+
+<hr class='short'>
+
+
+
+<p class='center'>
+<a href="#TOP">TOP</a>
+</p>
+<hr class='long'>
+
+<!--
+############################
+#####     TRENDING     ####
+############################
+-->
+<a name="TRND"></a>
+<h3>Trending</h3>
+
+
+<!--
+##############################
+###    QUARTERLY TREND    ####
+##############################
+-->
+
+<a name="QTR"></a>
+<h3>
+<a href='../../../MSID_Trends/mta_trending_main.html'>
+Quarterly Trends
+</h3>
+<ul>
+<table border=1 cellpadding=3>
+<font color="#FFFFFF"><li type=disk><a href="https://cxc.cfa.harvard.edu/mta/MSID_Trends/Hrctemp/hrctemp_mid_static_short_main.html">HRC Temperature</a></li></font>
+<tr align=center><td colspan=8> Previous Quarter</tr>
+<tr align=center><td>MSID<td>&#160;<td> MEAN<td> RMS<td> DELTA/YR<td> DELTA/YR/YR<td> UNITS<td>DESCRIPTION</tr>
+#TREND_HRCTEMP#
+</table>
+</ul>
+<br />
+
+<ul>
+<table border=1 cellpadding=3>
+<font color="#FFFFFF"><li type=disk><a href="https://cxc.cfa.harvard.edu/mta/MSID_Trends/Hrchk/hrchk_mid_static_short_main.html">HRC HK</a></li></font>
+<tr align=center><td colspan=8> Previous Quarter</tr>
+<tr align=center><td>MSID<td>&#160;<td> MEAN<td> RMS<td> DELTA/YR<td> DELTA/YR/YR<td> UNITS<td>DESCRIPTION</tr>
+#TREND_HRCHK#
+</table>
+</ul>
+<br />
+
+<ul>
+<table border=1 cellpadding=3>
+<font color="#FFFFFF"><li type=disk><a href="https://cxc.cfa.harvard.edu/mta/MSID_Trends/Pcadtemp/pcadtemp_mid_static_short_main.html">PCAD Temperature</a></li></font>
+<tr align=center><td colspan=8> Previous Quarter</tr>
+<tr align=center><td>MSID<td>&#160;<td> MEAN<td> RMS<td> DELTA/YR<td> DELTA/YR/YR<td> UNITS<td>DESCRIPTION</tr>
+#TREND_PCADTEMP#
+</table>
+</ul>
+<br />
+
+
+<!--
+####################################################
+#####          SPACECRAFT MONITORS             #####
+##### /home/swolk/ACORN/src1-3/OBT/Month/SIM   #####
+####################################################
+-->
+
+<a name="SPCM"></a>
+<h3>Spacecraft Motions</h3>
+
+<p>
+<b>TSC and FA Cummulative Moter Distance</b>
+</p>
+<img src="./monthly_sim.png"  style='width:90%;padding-left:10px' />
+<p sytle='padding-top:30px'>
+<b>HETG and LETG Cummulative Insertion Counts</b>
+</p>
+<img src="./monthly_grat.png" style='width:90%;padding-left:10px' />
+
+<p sytle='padding-top:30px'>
+<b>HETG/LETG Insertion/Retraction Angle</b>
+</p>
+<img src="./monthly_grat_ang.png" style='width:90%;padding-left:10px' /> 
+</p>
+
+<p sytle='padding-top:30px'>
+<b>Reaction Wheel Rotations<b>
+</p>
+<img src="./rotation.png" style='width:90%' />
+
+<p class='center'>
+<a href="#TOP">TOP</a>
+</p>
+<hr class='long'>
+
+
+<!--
+#############################################
+#####     LINK TO THE PAST REPORTS     ######
+#############################################
+-->
+
+<a name='PLIST'> </a>
+<h3>Links to Past Monthly Reports</h3>
+<ul>
+<table border=10 cellspacing=6 cellpadding=10 bordercolor=008000  bordercolorlight=00FF00 bordercolordark=008080>
+<tr>
+<th>Year</th><th colspan=12 align=center>Month</th>
+</tr>
+
+
+#YINDEX#
+
+<!--Here is 1999 data-->
+
+<tr>
+<td>1999</td>
+<td>
+&#160
+</td> <td>
+&#160
+</td> <td>
+&#160
+</td> <td>
+&#160
+</td> <td>
+&#160
+</td> <td>
+&#160
+</td> <td>
+<a href="/mta/REPORTS/MONTHLY/1999JUL/MONTHLY.html"> Jul  </a>
+</td> <td>
+<a href="/mta/REPORTS/MONTHLY/1999AUG/MONTHLY.html"> Aug  </a>
+</td> <td>
+<a href="/mta/REPORTS/MONTHLY/1999SEP/MONTHLY.html"> Sep  </a>
+</td> <td>
+<a href="/mta/REPORTS/MONTHLY/1999OCT/MONTHLY.html"> Oct  </a>
+</td> <td>
+<a href="/mta/REPORTS/MONTHLY/1999NOV/MONTHLY.html"> Nov  </a>
+</td> <td>
+<a href="/mta/REPORTS/MONTHLY/1999DEC/MONTHLY.html"> Dec  </a>
+</td>
+</tr>
+
+</table>
+
+</ul>
+
+<hr class='long'>
+
+
+<h4 style='text-align:right'> <a href="/mta/sot.html"> Back to SOT page  </a></h4>
+<em> If you have any questions about this page, please contact 
+     <a href='mailto:swolk@head.cfa.harvard.edu'>swolk@head.cfa.harvard.edu</a>.
+</em>
+<div style='padding-bottom:30px'>
+</div>
+
+</div>  <!-- ### END OF THE MAIN AREA ### -->
+
+</body>
+</html>

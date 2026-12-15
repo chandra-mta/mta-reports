@@ -1,0 +1,14 @@
+'/data/mta/Script/ACIS/SIB/Scripts/'                        : bin_dir
+'/data/mta/Script/ACIS/SIB/Data/Lev1/'                      : data_dir
+'/data/mta/Script/ACIS/SIB/Data/Lev2/'                      : data_dir2
+'/data/mta/www/mta_sib/'                                    : web_dir
+'/data/mta/Script/ACIS/SIB/Correct_excess/'                 : cor_dir 
+'/data/mta/Script/ACIS/SIB/Correct_excess/Lev1/'            : lev1_dir 
+'/data/mta/Script/ACIS/SIB/Correct_excess/Lev2/'            : lev2_dir 
+'/data/mta/Script/ACIS/SIB/Correct_excess/Lev1/Data/'       : data1_dir 
+'/data/mta/Script/ACIS/SIB/Correct_excess/Lev2/Data/'       : data2_dir 
+'/data/mta_www/mta_sib/Plots/'                              : plot_dir
+'/data/mta/Script/ACIS/SIB/house_keeping/'                  : house_keeping
+'/data/mta/Script/Python3.8/MTA/'                           : mta_dir
+'/data/mta4/CUS/authorization/'                        : pass_dir
+'/data/mta4/CUS/www/Usint/Ocat_sub/house_keeping/'          : db_house_keeping
